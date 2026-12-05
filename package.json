@@ -3,7 +3,7 @@
   "displayName": "Branch Radar",
   "description": "Visual dashboard of git branch status: what is merged where, ahead/behind, stale branches, and one-click safe cleanup.",
   "version": "1.0.0",
-  "publisher": "your-publisher-id",
+  "publisher": "fileveda",
   "license": "MIT",
   "repository": {
     "type": "git",
