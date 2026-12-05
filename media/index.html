@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src {{csp}}; script-src 'nonce-{{nonce}}';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="{{css}}" />
+  <title>Branch Radar</title>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="title">
+        <h1>Branch Radar</h1>
+        <span id="baseInfo" class="muted"></span>
+      </div>
+      <div class="actions">
+        <label id="repoWrap" class="repo-wrap" hidden>Repo
+          <select id="repoSelect"></select>
+        </label>
+        <button id="btnHelp" class="ghost" title="What do the statuses mean?">? Help</button>
+        <button id="btnRescan" class="ghost" title="Search the workspace for git repositories again">↻ Rescan</button>
+        <button id="btnFetch" class="ghost" title="git fetch --all --prune">⟳ Fetch &amp; Prune</button>
+        <button id="btnBulk" class="danger" title="Delete every local branch that is fully merged / covered">🧹 Clean merged</button>
+      </div>
+    </header>
+
+    <div id="error" class="error" hidden></div>
+
+    <nav class="tabs" id="tabs">
+      <button data-tab="overview" class="on">Overview</button>
+      <button data-tab="lineage">Lineage tree</button>
+      <button data-tab="graph">Commit graph</button>
+      <button data-tab="compare">Compare</button>
+    </nav>
+
+    <div id="tabHint" class="tab-hint"></div>
+
+    <section id="insights" class="insights"></section>
+
+    <section id="tiles" class="tiles"></section>
+
+    <section class="toolbar" id="toolbar">
+      <div id="chips" class="chips"></div>
+      <div class="right">
+        <div class="seg" id="scope">
+          <button data-scope="local" class="on">Local</button>
+          <button data-scope="remote">Remote</button>
+          <button data-scope="all">All</button>
+        </div>
+        <input id="search" type="search" placeholder="Search branch, author or message..." />
+      </div>
+    </section>
+
+    <div id="view-overview">
+      <main id="list" class="list"></main>
+      <div id="empty" class="empty" hidden>No branches match this filter.</div>
+    </div>
+    <div id="view-lineage" hidden></div>
+    <div id="view-graph" hidden></div>
+    <div id="view-compare" hidden></div>
+  </div>
+
+  <footer class="foot">
+    <span>Branch Radar is free &amp; open source.</span>
+    <button class="coffee" data-link="coffee" title="Support the developer">☕ Buy me a coffee</button>
+    <button class="ghost small" data-link="site" title="Visit Fileveda">🌐 Fileveda</button>
+  </footer>
+
+  <aside id="drawer" hidden></aside>
+
+  <script nonce="{{nonce}}" src="{{js}}"></script>
+</body>
+</html>

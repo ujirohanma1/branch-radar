@@ -1,0 +1,91 @@
+{
+  "name": "branch-radar",
+  "displayName": "Branch Radar",
+  "description": "Visual dashboard of git branch status: what is merged where, ahead/behind, stale branches, and one-click safe cleanup.",
+  "version": "1.0.0",
+  "publisher": "your-publisher-id",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ujirohanma1/branch-radar.git"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Visualization"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "branchRadar.open",
+        "title": "Branch Radar: Open Dashboard"
+      },
+      {
+        "command": "branchRadar.cleanMerged",
+        "title": "Branch Radar: Delete All Merged Branches"
+      }
+    ],
+    "configuration": {
+      "title": "Branch Radar",
+      "properties": {
+        "branchRadar.baseBranch": {
+          "type": "string",
+          "default": "",
+          "description": "Branch to compare against (e.g. main, develop). Empty = auto-detect main/master/develop."
+        },
+        "branchRadar.staleDays": {
+          "type": "number",
+          "default": 60,
+          "description": "Branches with no commits for this many days are marked stale."
+        },
+        "branchRadar.graphLimit": {
+          "type": "number",
+          "default": 1500,
+          "description": "Maximum number of commits loaded for the graph and lineage (more = slower on big repos)."
+        },
+        "branchRadar.protectedBranches": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "main",
+            "master",
+            "develop",
+            "dev",
+            "staging",
+            "production"
+          ],
+          "description": "Branches that can never be deleted from the dashboard."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.0.0"
+  },
+  "homepage": "https://github.com/ujirohanma1/branch-radar#readme",
+  "bugs": {
+    "url": "https://github.com/ujirohanma1/branch-radar/issues"
+  },
+  "keywords": [
+    "git",
+    "branch",
+    "merge",
+    "cleanup",
+    "dashboard",
+    "graph",
+    "commit",
+    "visualization"
+  ]
+}

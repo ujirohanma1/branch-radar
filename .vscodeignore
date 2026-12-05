@@ -1,0 +1,7 @@
+.vscode/**
+.gitignore
+DEVELOPING.md
+*.vsix
+.git/**
+images/**
+node_modules/**
